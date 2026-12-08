@@ -1,0 +1,215 @@
+{
+  "name": "empinken",
+  "displayName": "Empinken",
+  "description": "Category labels and indicators for tagged Jupyter notebook cells.",
+  "version": "0.1.0",
+  "publisher": "empinken",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codepilots/vscode-empinken.git"
+  },
+  "bugs": {
+    "url": "https://github.com/codepilots/vscode-empinken/issues"
+  },
+  "homepage": "https://github.com/codepilots/vscode-empinken#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Notebooks"
+  ],
+  "activationEvents": [
+    "onNotebook:jupyter-notebook"
+  ],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "empinken.tagActivity",
+        "title": "Activity",
+        "category": "Empinken"
+      },
+      {
+        "command": "empinken.tagSolution",
+        "title": "Solution",
+        "category": "Empinken"
+      },
+      {
+        "command": "empinken.tagLearner",
+        "title": "Learner",
+        "category": "Empinken"
+      },
+      {
+        "command": "empinken.tagTutor",
+        "title": "Tutor",
+        "category": "Empinken"
+      },
+      {
+        "command": "empinken.clearTags",
+        "title": "Clear Empinken Tags",
+        "category": "Empinken"
+      }
+    ],
+    "menus": {
+      "notebook/toolbar": [
+        {
+          "command": "empinken.tagActivity",
+          "when": "notebookType == jupyter-notebook && config.empinken.showToolbar.activity",
+          "group": "empinken@1"
+        },
+        {
+          "command": "empinken.tagSolution",
+          "when": "notebookType == jupyter-notebook && config.empinken.showToolbar.solution",
+          "group": "empinken@2"
+        },
+        {
+          "command": "empinken.tagLearner",
+          "when": "notebookType == jupyter-notebook && config.empinken.showToolbar.learner",
+          "group": "empinken@3"
+        },
+        {
+          "command": "empinken.tagTutor",
+          "when": "notebookType == jupyter-notebook && config.empinken.showToolbar.tutor",
+          "group": "empinken@4"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "empinken.taggedCells",
+          "name": "Empinken: Tagged Cells"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "empinken.taggedCells",
+        "contents": "Open a Jupyter notebook to see its Empinken-tagged cells."
+      }
+    ],
+    "configuration": {
+      "title": "Empinken",
+      "properties": {
+        "empinken.tagPrefix": {
+          "type": "string",
+          "default": "style-",
+          "description": "Prefix prepended to each configured Empinken tag name."
+        },
+        "empinken.tags.activity": {
+          "type": "string",
+          "default": "activity",
+          "description": "Tag name suffix for the Activity category."
+        },
+        "empinken.tags.solution": {
+          "type": "string",
+          "default": "solution",
+          "description": "Tag name suffix for the Solution category."
+        },
+        "empinken.tags.learner": {
+          "type": "string",
+          "default": "learner",
+          "description": "Tag name suffix for the Learner category."
+        },
+        "empinken.tags.tutor": {
+          "type": "string",
+          "default": "tutor",
+          "description": "Tag name suffix for the Tutor category."
+        },
+        "empinken.showToolbar.activity": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Activity command in the notebook toolbar."
+        },
+        "empinken.showToolbar.solution": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Solution command in the notebook toolbar."
+        },
+        "empinken.showToolbar.learner": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Learner command in the notebook toolbar."
+        },
+        "empinken.showToolbar.tutor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Tutor command in the notebook toolbar."
+        },
+        "empinken.inlineIndicators.activity": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Activity indicator in the cell status bar."
+        },
+        "empinken.inlineIndicators.solution": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Solution indicator in the cell status bar."
+        },
+        "empinken.inlineIndicators.learner": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Learner indicator in the cell status bar."
+        },
+        "empinken.inlineIndicators.tutor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Tutor indicator in the cell status bar."
+        }
+      }
+    },
+    "colors": [
+      {
+        "id": "empinken.activityIcon",
+        "description": "Activity indicator colour in the Empinken tagged-cells view.",
+        "defaults": {
+          "light": "#284B63",
+          "dark": "#ADD8E6",
+          "highContrast": "#ADD8E6"
+        }
+      },
+      {
+        "id": "empinken.solutionIcon",
+        "description": "Solution indicator colour in the Empinken tagged-cells view.",
+        "defaults": {
+          "light": "#285C38",
+          "dark": "#90EE90",
+          "highContrast": "#90EE90"
+        }
+      },
+      {
+        "id": "empinken.learnerIcon",
+        "description": "Learner indicator colour in the Empinken tagged-cells view.",
+        "defaults": {
+          "light": "#605322",
+          "dark": "#FFFFE0",
+          "highContrast": "#FFFFE0"
+        }
+      },
+      {
+        "id": "empinken.tutorIcon",
+        "description": "Tutor indicator colour in the Empinken tagged-cells view.",
+        "defaults": {
+          "light": "#713640",
+          "dark": "#FFB6C1",
+          "highContrast": "#FFB6C1"
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "test:unit": "npm run compile && mocha --ui tdd out/test/unit/**/*.test.js",
+    "test:integration": "npm run compile && node out/test/runTest.js",
+    "test": "npm run test:unit"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^2.3.9",
+    "mocha": "^12.0.3",
+    "typescript": "^5.3.3"
+  }
+}

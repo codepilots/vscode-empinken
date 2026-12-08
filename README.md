@@ -1,0 +1,39 @@
+# Empinken for VS Code
+
+Empinken adds category indicators to VS Code's native Jupyter notebook editor. It uses the notebook's existing cell metadata tags; it does not install a kernel, replace the notebook editor, or colour cell backgrounds.
+
+It is a VS Code companion to the [JupyterLab Empinken extension](https://github.com/innovationOUtside/jupyterlab_empinken_extension), which colours cell backgrounds from the same tags. Notebooks tagged in either editor work in the other.
+
+## Use
+
+Open an `.ipynb` file with the `jupyter-notebook` editor. Use **Activity**, **Solution**, **Learner**, or **Tutor** in the notebook toolbar or Command Palette to tag the selected cells. Run **Empinken: Clear Empinken Tags** to remove Empinken tags. Commands are undoable and do not save the notebook automatically.
+
+The cell status bar and the **Empinken: Tagged Cells** Explorer view show tagged categories. The main status bar reports the focused cell's category. Cells carrying more than one recognized category display every category and are not changed unless a tag command is invoked.
+
+Open the sidebar with **Ctrl+Shift+E** and expand **Empinken: Tagged Cells**, or run **View: Open View...** from the Command Palette and choose **Empinken: Tagged Cells**. The view stays available even when no notebook is active; activate a Jupyter notebook to populate it.
+
+The sidebar groups cells under expandable category headings with cell counts, preserving notebook order within each group. Only categories with matching cells are shown. Cells with multiple categories appear in each matching group; malformed tags remain visible as warning entries.
+
+Each category has a distinct icon: a lightbulb for Activity, a checkmark for Solution, a mortarboard for Learner, and a person for Tutor. Cell status-bar icons use the editor's foreground colour; VS Code's public API does not support individual colours there. Category colours appear in the sidebar and main status bar.
+
+Learner also recognizes `style-student`; Tutor also recognizes `style-commentate`. Choosing either category on a legacy-tagged cell replaces its legacy tag with the canonical tag. Merely opening a notebook never changes its metadata.
+
+## Settings
+
+- `empinken.tagPrefix` is prepended to each configured tag-name suffix. The default prefix and suffixes produce `style-activity`, `style-solution`, `style-learner`, and `style-tutor`.
+- `empinken.tags.activity`, `.solution`, `.learner`, and `.tutor` set those suffixes.
+- `empinken.showToolbar.*` controls each corresponding notebook-toolbar command.
+- `empinken.inlineIndicators.*` controls each corresponding cell status-bar indicator. The sidebar and main status bar remain available.
+- Customize sidebar and main status-bar colours with `empinken.activityIcon`, `empinken.solutionIcon`, `empinken.learnerIcon`, and `empinken.tutorIcon` in VS Code `workbench.colorCustomizations`.
+
+Changing display settings does not edit notebooks. To use non-default tags in JupyterLab, configure matching cell tags and CSS there; the existing Empinken Lab stylesheet targets the default tags.
+
+## Development
+
+Run `npm install`, open this folder in VS Code, and press **F5**. The build runs automatically and a new Extension Development Host window opens. Open an `.ipynb` notebook in that window to try Empinken; use a copy of the test fixture if you want to experiment without changing it. Set breakpoints in the TypeScript source to debug. Restart the debug session after changing the source to rebuild it.
+
+Run `npm run test:unit` for unit tests. `npm run test:integration` launches a VS Code extension host and requires the Jupyter extension/serializer to be available there. Set `VSCODE_EXECUTABLE_PATH` to an existing VS Code executable and `VSCODE_EXTENSIONS_DIR` to an extensions directory containing `ms-toolsai.jupyter` to use local installations.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
