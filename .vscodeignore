@@ -5,6 +5,7 @@ out/test/**
 dist/**
 scripts/**
 spec.md
+RELEASING.md
 .gitignore
 src/**
 tsconfig.json

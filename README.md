@@ -43,9 +43,9 @@ Run `npm install`, open this folder in VS Code, and press **F5**. The build runs
 
 Run `npm run test:unit` for unit tests. `npm run test:integration` launches a VS Code extension host and requires the Jupyter extension/serializer to be available there. Set `VSCODE_EXECUTABLE_PATH` to an existing VS Code executable and `VSCODE_EXTENSIONS_DIR` to an extensions directory containing `ms-toolsai.jupyter` to use local installations.
 
-Run `npm run package` to build an installable `dist/empinken-<version>.vsix`. Update `version` in `package.json` before building a new release.
+Run `npm run package` to build an installable `dist/empinken-<version>.vsix`.
 
-To publish a release, update `version`, commit and push to `main`, then run `npm run release`. It requires the [GitHub CLI](https://cli.github.com/) (`gh auth login`). The script checks that the working tree is clean, `main` matches `origin/main`, and the version hasn't already been released. It then runs the unit tests, builds the VSIX, and creates a GitHub release tagged `v<version>` with the VSIX attached and generated notes. Run `npm run release -- --dry-run` to perform the checks and build without publishing.
+To publish a GitHub release, follow [RELEASING.md](RELEASING.md). In short, update `version`, commit and push to `main`, then run `npm run release`. Use `npm run release -- --dry-run` to check and build without publishing.
 
 ## Licence
 
