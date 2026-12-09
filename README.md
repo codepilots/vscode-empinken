@@ -4,6 +4,15 @@ Empinken adds category indicators to VS Code's native Jupyter notebook editor. I
 
 It is a VS Code companion to the [JupyterLab Empinken extension](https://github.com/innovationOUtside/jupyterlab_empinken_extension), which colours cell backgrounds from the same tags. Notebooks tagged in either editor work in the other.
 
+## Install
+
+Download or build `empinken-<version>.vsix`, then either:
+
+- In VS Code, open **Extensions**, choose **…** › **Install from VSIX...**, and select the file; or
+- Run `code --install-extension empinken-<version>.vsix`.
+
+The [Jupyter extension](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter) must also be installed.
+
 ## Use
 
 Open an `.ipynb` file with the `jupyter-notebook` editor. Use **Activity**, **Solution**, **Learner**, or **Tutor** in the notebook toolbar or Command Palette to tag the selected cells. Run **Empinken: Clear Empinken Tags** to remove Empinken tags. Commands are undoable and do not save the notebook automatically.
@@ -33,6 +42,10 @@ Changing display settings does not edit notebooks. To use non-default tags in Ju
 Run `npm install`, open this folder in VS Code, and press **F5**. The build runs automatically and a new Extension Development Host window opens. Open an `.ipynb` notebook in that window to try Empinken; use a copy of the test fixture if you want to experiment without changing it. Set breakpoints in the TypeScript source to debug. Restart the debug session after changing the source to rebuild it.
 
 Run `npm run test:unit` for unit tests. `npm run test:integration` launches a VS Code extension host and requires the Jupyter extension/serializer to be available there. Set `VSCODE_EXECUTABLE_PATH` to an existing VS Code executable and `VSCODE_EXTENSIONS_DIR` to an extensions directory containing `ms-toolsai.jupyter` to use local installations.
+
+Run `npm run package` to build an installable `dist/empinken-<version>.vsix`. Update `version` in `package.json` before building a new release.
+
+To publish a release, update `version`, commit and push to `main`, then run `npm run release`. It requires the [GitHub CLI](https://cli.github.com/) (`gh auth login`). The script checks that the working tree is clean, `main` matches `origin/main`, and the version hasn't already been released. It then runs the unit tests, builds the VSIX, and creates a GitHub release tagged `v<version>` with the VSIX attached and generated notes. Run `npm run release -- --dry-run` to perform the checks and build without publishing.
 
 ## Licence
 
