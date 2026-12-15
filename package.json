@@ -28,22 +28,26 @@
       {
         "command": "empinken.tagActivity",
         "title": "Activity",
-        "category": "Empinken"
+        "category": "Empinken",
+        "icon": "$(lightbulb)"
       },
       {
         "command": "empinken.tagSolution",
         "title": "Solution",
-        "category": "Empinken"
+        "category": "Empinken",
+        "icon": "$(check)"
       },
       {
         "command": "empinken.tagLearner",
         "title": "Learner",
-        "category": "Empinken"
+        "category": "Empinken",
+        "icon": "$(mortar-board)"
       },
       {
         "command": "empinken.tagTutor",
         "title": "Tutor",
-        "category": "Empinken"
+        "category": "Empinken",
+        "icon": "$(person)"
       },
       {
         "command": "empinken.clearTags",
@@ -55,23 +59,45 @@
       "notebook/toolbar": [
         {
           "command": "empinken.tagActivity",
-          "when": "notebookType == jupyter-notebook && config.empinken.showToolbar.activity",
-          "group": "empinken@1"
+          "when": "notebookType == jupyter-notebook && config.empinken.showToolbar.notebook && config.empinken.showToolbar.activity",
+          "group": "navigation/empinken@1"
         },
         {
           "command": "empinken.tagSolution",
-          "when": "notebookType == jupyter-notebook && config.empinken.showToolbar.solution",
-          "group": "empinken@2"
+          "when": "notebookType == jupyter-notebook && config.empinken.showToolbar.notebook && config.empinken.showToolbar.solution",
+          "group": "navigation/empinken@2"
         },
         {
           "command": "empinken.tagLearner",
-          "when": "notebookType == jupyter-notebook && config.empinken.showToolbar.learner",
-          "group": "empinken@3"
+          "when": "notebookType == jupyter-notebook && config.empinken.showToolbar.notebook && config.empinken.showToolbar.learner",
+          "group": "navigation/empinken@3"
         },
         {
           "command": "empinken.tagTutor",
-          "when": "notebookType == jupyter-notebook && config.empinken.showToolbar.tutor",
-          "group": "empinken@4"
+          "when": "notebookType == jupyter-notebook && config.empinken.showToolbar.notebook && config.empinken.showToolbar.tutor",
+          "group": "navigation/empinken@4"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "empinken.tagActivity",
+          "when": "activeEditor == workbench.editor.notebook && notebookType == jupyter-notebook && config.empinken.showToolbar.editorTitle && config.empinken.showToolbar.activity",
+          "group": "navigation@1"
+        },
+        {
+          "command": "empinken.tagSolution",
+          "when": "activeEditor == workbench.editor.notebook && notebookType == jupyter-notebook && config.empinken.showToolbar.editorTitle && config.empinken.showToolbar.solution",
+          "group": "navigation@2"
+        },
+        {
+          "command": "empinken.tagLearner",
+          "when": "activeEditor == workbench.editor.notebook && notebookType == jupyter-notebook && config.empinken.showToolbar.editorTitle && config.empinken.showToolbar.learner",
+          "group": "navigation@3"
+        },
+        {
+          "command": "empinken.tagTutor",
+          "when": "activeEditor == workbench.editor.notebook && notebookType == jupyter-notebook && config.empinken.showToolbar.editorTitle && config.empinken.showToolbar.tutor",
+          "group": "navigation@4"
         }
       ]
     },
@@ -89,96 +115,156 @@
         "contents": "Open a Jupyter notebook to see its Empinken-tagged cells."
       }
     ],
-    "configuration": {
-      "title": "Empinken",
-      "properties": {
-        "empinken.tagPrefix": {
-          "type": "string",
-          "default": "style-",
-          "description": "Prefix prepended to each configured Empinken tag name."
-        },
-        "empinken.tags.activity": {
-          "type": "string",
-          "default": "activity",
-          "description": "Tag name suffix for the Activity category."
-        },
-        "empinken.tags.solution": {
-          "type": "string",
-          "default": "solution",
-          "description": "Tag name suffix for the Solution category."
-        },
-        "empinken.tags.learner": {
-          "type": "string",
-          "default": "learner",
-          "description": "Tag name suffix for the Learner category."
-        },
-        "empinken.tags.tutor": {
-          "type": "string",
-          "default": "tutor",
-          "description": "Tag name suffix for the Tutor category."
-        },
-        "empinken.showToolbar.activity": {
-          "type": "boolean",
-          "default": true,
-          "description": "Show the Activity command in the notebook toolbar."
-        },
-        "empinken.showToolbar.solution": {
-          "type": "boolean",
-          "default": true,
-          "description": "Show the Solution command in the notebook toolbar."
-        },
-        "empinken.showToolbar.learner": {
-          "type": "boolean",
-          "default": true,
-          "description": "Show the Learner command in the notebook toolbar."
-        },
-        "empinken.showToolbar.tutor": {
-          "type": "boolean",
-          "default": true,
-          "description": "Show the Tutor command in the notebook toolbar."
-        },
-        "empinken.inlineIndicators.activity": {
-          "type": "boolean",
-          "default": true,
-          "description": "Show the Activity indicator in the cell status bar."
-        },
-        "empinken.inlineIndicators.solution": {
-          "type": "boolean",
-          "default": true,
-          "description": "Show the Solution indicator in the cell status bar."
-        },
-        "empinken.inlineIndicators.learner": {
-          "type": "boolean",
-          "default": true,
-          "description": "Show the Learner indicator in the cell status bar."
-        },
-        "empinken.inlineIndicators.tutor": {
-          "type": "boolean",
-          "default": true,
-          "description": "Show the Tutor indicator in the cell status bar."
-        },
-        "empinken.highlight.activity": {
-          "type": "boolean",
-          "default": true,
-          "description": "Tint the Activity cell's editor area with the category colour."
-        },
-        "empinken.highlight.solution": {
-          "type": "boolean",
-          "default": true,
-          "description": "Tint the Solution cell's editor area with the category colour."
-        },
-        "empinken.highlight.learner": {
-          "type": "boolean",
-          "default": true,
-          "description": "Tint the Learner cell's editor area with the category colour."
-        },
-        "empinken.highlight.tutor": {
-          "type": "boolean",
-          "default": true,
-          "description": "Tint the Tutor cell's editor area with the category colour."
+    "configuration": [
+      {
+        "id": "empinken.showToolbar",
+        "title": "Tag Buttons",
+        "order": 1,
+        "properties": {
+          "empinken.showToolbar.cellStatusBar": {
+            "type": "boolean",
+            "default": true,
+            "order": 1,
+            "markdownDescription": "Show tag buttons on the right side of each cell's status bar when the bar is visible (see `#notebook.showCellStatusBar#`). These buttons act on that cell only."
+          },
+          "empinken.showToolbar.notebook": {
+            "type": "boolean",
+            "default": false,
+            "order": 2,
+            "description": "Show tag buttons in the toolbar at the top of each Jupyter notebook. These buttons act on the selected cells."
+          },
+          "empinken.showToolbar.editorTitle": {
+            "type": "boolean",
+            "default": false,
+            "order": 3,
+            "description": "Show tag buttons next to the editor tabs when a Jupyter notebook is active. These buttons act on the selected cells."
+          },
+          "empinken.showToolbar.activity": {
+            "type": "boolean",
+            "default": true,
+            "order": 4,
+            "description": "Include the Activity button in all enabled locations."
+          },
+          "empinken.showToolbar.solution": {
+            "type": "boolean",
+            "default": true,
+            "order": 5,
+            "description": "Include the Solution button in all enabled locations."
+          },
+          "empinken.showToolbar.learner": {
+            "type": "boolean",
+            "default": true,
+            "order": 6,
+            "description": "Include the Learner button in all enabled locations."
+          },
+          "empinken.showToolbar.tutor": {
+            "type": "boolean",
+            "default": true,
+            "order": 7,
+            "description": "Include the Tutor button in all enabled locations."
+          }
+        }
+      },
+      {
+        "id": "empinken.inlineIndicators",
+        "title": "Cell Labels",
+        "order": 2,
+        "properties": {
+          "empinken.inlineIndicators.activity": {
+            "type": "boolean",
+            "default": true,
+            "order": 1,
+            "description": "Show the Activity label on the left side of a cell's status bar when it has an Activity tag."
+          },
+          "empinken.inlineIndicators.solution": {
+            "type": "boolean",
+            "default": true,
+            "order": 2,
+            "description": "Show the Solution label on the left side of a cell's status bar when it has a Solution tag."
+          },
+          "empinken.inlineIndicators.learner": {
+            "type": "boolean",
+            "default": true,
+            "order": 3,
+            "description": "Show the Learner label on the left side of a cell's status bar when it has a Learner tag."
+          },
+          "empinken.inlineIndicators.tutor": {
+            "type": "boolean",
+            "default": true,
+            "order": 4,
+            "description": "Show the Tutor label on the left side of a cell's status bar when it has a Tutor tag."
+          }
+        }
+      },
+      {
+        "id": "empinken.highlight",
+        "title": "Cell Highlights",
+        "order": 3,
+        "properties": {
+          "empinken.highlight.activity": {
+            "type": "boolean",
+            "default": true,
+            "order": 1,
+            "description": "Tint the editor area of Activity cells."
+          },
+          "empinken.highlight.solution": {
+            "type": "boolean",
+            "default": true,
+            "order": 2,
+            "description": "Tint the editor area of Solution cells."
+          },
+          "empinken.highlight.learner": {
+            "type": "boolean",
+            "default": true,
+            "order": 3,
+            "description": "Tint the editor area of Learner cells."
+          },
+          "empinken.highlight.tutor": {
+            "type": "boolean",
+            "default": true,
+            "order": 4,
+            "description": "Tint the editor area of Tutor cells."
+          }
+        }
+      },
+      {
+        "id": "empinken.tags",
+        "title": "Tag Names",
+        "order": 4,
+        "properties": {
+          "empinken.tagPrefix": {
+            "type": "string",
+            "default": "style-",
+            "order": 1,
+            "description": "Prefix shared by all four tag names. For example, the prefix style- and the suffix activity create the tag style-activity."
+          },
+          "empinken.tags.activity": {
+            "type": "string",
+            "default": "activity",
+            "order": 2,
+            "description": "Tag name after the shared prefix for Activity cells."
+          },
+          "empinken.tags.solution": {
+            "type": "string",
+            "default": "solution",
+            "order": 3,
+            "description": "Tag name after the shared prefix for Solution cells."
+          },
+          "empinken.tags.learner": {
+            "type": "string",
+            "default": "learner",
+            "order": 4,
+            "description": "Tag name after the shared prefix for Learner cells."
+          },
+          "empinken.tags.tutor": {
+            "type": "string",
+            "default": "tutor",
+            "order": 5,
+            "description": "Tag name after the shared prefix for Tutor cells."
+          }
         }
       }
-    },
+    ],
     "colors": [
       {
         "id": "empinken.activityIcon",
