@@ -14,7 +14,7 @@
   },
   "homepage": "https://github.com/codepilots/vscode-empinken#readme",
   "engines": {
-    "vscode": "^1.85.0"
+    "vscode": "^1.89.0"
   },
   "categories": [
     "Notebooks"
@@ -176,6 +176,26 @@
           "type": "boolean",
           "default": true,
           "description": "Tint the Tutor cell's editor area with the category colour."
+        },
+        "empinken.research.stripe": {
+          "type": "string",
+          "enum": [
+            "none",
+            "border",
+            "before"
+          ],
+          "default": "none",
+          "description": "RESEARCH ONLY: stripe variant for editor decorations."
+        },
+        "empinken.research.refresh": {
+          "type": "string",
+          "enum": [
+            "eager",
+            "coalesced",
+            "coalesced+visible"
+          ],
+          "default": "eager",
+          "description": "RESEARCH ONLY: refresh strategy for editor decorations."
         }
       }
     },
@@ -251,6 +271,17 @@
           "dark": "#FFB6C12E",
           "highContrast": "#FFB6C140"
         }
+      }
+    ],
+    "notebookRenderer": [
+      {
+        "id": "empinken.markdown-cue",
+        "displayName": "Empinken Markdown cue",
+        "entrypoint": {
+          "extends": "vscode.markdown-it-renderer",
+          "path": "./renderer/cue.js"
+        },
+        "requiresMessaging": "optional"
       }
     ]
   },
