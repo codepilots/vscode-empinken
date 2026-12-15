@@ -14,7 +14,7 @@
   },
   "homepage": "https://github.com/codepilots/vscode-empinken#readme",
   "engines": {
-    "vscode": "^1.85.0"
+    "vscode": "^1.89.0"
   },
   "categories": [
     "Notebooks"
@@ -205,25 +205,25 @@
             "type": "boolean",
             "default": true,
             "order": 1,
-            "description": "Tint the editor area of Activity cells."
+            "description": "Highlight Activity cells in the editor and rendered Markdown."
           },
           "empinken.highlight.solution": {
             "type": "boolean",
             "default": true,
             "order": 2,
-            "description": "Tint the editor area of Solution cells."
+            "description": "Highlight Solution cells in the editor and rendered Markdown."
           },
           "empinken.highlight.learner": {
             "type": "boolean",
             "default": true,
             "order": 3,
-            "description": "Tint the editor area of Learner cells."
+            "description": "Highlight Learner cells in the editor and rendered Markdown."
           },
           "empinken.highlight.tutor": {
             "type": "boolean",
             "default": true,
             "order": 4,
-            "description": "Tint the editor area of Tutor cells."
+            "description": "Highlight Tutor cells in the editor and rendered Markdown."
           }
         }
       },
@@ -337,6 +337,17 @@
           "dark": "#FFB6C12E",
           "highContrast": "#FFB6C140"
         }
+      }
+    ],
+    "notebookRenderer": [
+      {
+        "id": "empinken.markdown-cue",
+        "displayName": "Empinken Markdown cue",
+        "entrypoint": {
+          "extends": "vscode.markdown-it-renderer",
+          "path": "./renderer/cue.js"
+        },
+        "requiresMessaging": "optional"
       }
     ]
   },
