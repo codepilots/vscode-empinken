@@ -13,6 +13,7 @@ import {
   updateNotebookCellTags
 } from './tags';
 import { CellHighlighter } from './decorations';
+import { buildRendererConfig } from './rendererConfig';
 
 const notebookType = 'jupyter-notebook';
 
@@ -281,6 +282,16 @@ export function activate(context: vscode.ExtensionContext): void {
 
   const highlighter = new CellHighlighter(getTagConfiguration);
 
+  const rendererMessaging = vscode.notebooks.createRendererMessaging('empinken.markdown-cue');
+  const rendererConfig = () => {
+    const configuration = vscode.workspace.getConfiguration('empinken');
+    const enabled = new Set(categories.filter(c => configuration.get<boolean>(`highlight.${c}`, true)));
+    return buildRendererConfig(getTagConfiguration(), enabled);
+  };
+  const pushRendererConfig = (): void => {
+    void rendererMessaging.postMessage(rendererConfig());
+  };
+
   const refreshIndicators = (): void => {
     cellStatusBarChange.fire();
     highlighter.refresh();
@@ -310,6 +321,7 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.window.onDidChangeNotebookEditorSelection(refreshIndicators),
     vscode.workspace.onDidChangeConfiguration(event => {
       if (event.affectsConfiguration('empinken')) {
+        pushRendererConfig();
         refreshIndicators();
       }
     }),
@@ -318,6 +330,11 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.workspace.onDidChangeTextDocument(event => {
       if (event.document.uri.scheme === 'vscode-notebook-cell') {
         highlighter.refresh();
+      }
+    }),
+    rendererMessaging.onDidReceiveMessage(event => {
+      if (event.message?.type === 'hello') {
+        void rendererMessaging.postMessage(rendererConfig(), event.editor);
       }
     }),
     vscode.notebooks.registerNotebookCellStatusBarItemProvider(
