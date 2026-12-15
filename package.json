@@ -156,6 +156,26 @@
           "type": "boolean",
           "default": true,
           "description": "Show the Tutor indicator in the cell status bar."
+        },
+        "empinken.highlight.activity": {
+          "type": "boolean",
+          "default": true,
+          "description": "Tint the Activity cell's editor area with the category colour."
+        },
+        "empinken.highlight.solution": {
+          "type": "boolean",
+          "default": true,
+          "description": "Tint the Solution cell's editor area with the category colour."
+        },
+        "empinken.highlight.learner": {
+          "type": "boolean",
+          "default": true,
+          "description": "Tint the Learner cell's editor area with the category colour."
+        },
+        "empinken.highlight.tutor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Tint the Tutor cell's editor area with the category colour."
         }
       }
     },
@@ -194,6 +214,42 @@
           "light": "#713640",
           "dark": "#FFB6C1",
           "highContrast": "#FFB6C1"
+        }
+      },
+      {
+        "id": "empinken.activityBackground",
+        "description": "Background tint for Activity cells.",
+        "defaults": {
+          "light": "#ADD8E680",
+          "dark": "#ADD8E62E",
+          "highContrast": "#ADD8E640"
+        }
+      },
+      {
+        "id": "empinken.solutionBackground",
+        "description": "Background tint for Solution cells.",
+        "defaults": {
+          "light": "#90EE9080",
+          "dark": "#90EE902E",
+          "highContrast": "#90EE9040"
+        }
+      },
+      {
+        "id": "empinken.learnerBackground",
+        "description": "Background tint for Learner cells.",
+        "defaults": {
+          "light": "#FFFF9980",
+          "dark": "#FFFFE02E",
+          "highContrast": "#FFFFE040"
+        }
+      },
+      {
+        "id": "empinken.tutorBackground",
+        "description": "Background tint for Tutor cells.",
+        "defaults": {
+          "light": "#FFB6C180",
+          "dark": "#FFB6C12E",
+          "highContrast": "#FFB6C140"
         }
       }
     ]

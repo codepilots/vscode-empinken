@@ -111,3 +111,11 @@ export function changeCategoryTags(
 
   return [...tags.filter(tag => !recognized.includes(tag)), config[category]];
 }
+
+/** The category whose highlight a cell shows: first recognized category that is enabled. */
+export function pickHighlightCategory(
+  recognized: readonly Category[],
+  enabled: ReadonlySet<Category>
+): Category | undefined {
+  return categories.find(category => recognized.includes(category) && enabled.has(category));
+}

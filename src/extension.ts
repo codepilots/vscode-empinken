@@ -12,6 +12,7 @@ import {
   readNotebookCellTags,
   updateNotebookCellTags
 } from './tags';
+import { CellHighlighter } from './decorations';
 
 const notebookType = 'jupyter-notebook';
 
@@ -278,8 +279,11 @@ export function activate(context: vscode.ExtensionContext): void {
   const treeProvider = new TaggedCellsProvider();
   const treeView = vscode.window.createTreeView('empinken.taggedCells', { treeDataProvider: treeProvider });
 
+  const highlighter = new CellHighlighter(getTagConfiguration);
+
   const refreshIndicators = (): void => {
     cellStatusBarChange.fire();
+    highlighter.refresh();
     treeProvider.setDocument(vscode.window.activeNotebookEditor?.notebook);
     try {
       updateMainStatusBar(statusBar);
@@ -310,11 +314,18 @@ export function activate(context: vscode.ExtensionContext): void {
       }
     }),
     vscode.window.onDidChangeActiveTextEditor(refreshIndicators),
+    vscode.window.onDidChangeVisibleTextEditors(() => highlighter.refresh()),
+    vscode.workspace.onDidChangeTextDocument(event => {
+      if (event.document.uri.scheme === 'vscode-notebook-cell') {
+        highlighter.refresh();
+      }
+    }),
     vscode.notebooks.registerNotebookCellStatusBarItemProvider(
       notebookType,
       createCellStatusBarProvider()
     ),
     statusBar,
+    highlighter,
     treeProvider,
     treeView,
     cellStatusBarChange
