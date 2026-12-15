@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
-import { Category, TagConfiguration, categories, getRecognizedCategories, pickHighlightCategory, readNotebookCellTags } from './tags';
+import { Category, TagConfiguration, categories } from './tags';
+import { planCellDecoration } from './plan';
 
 const notebookType = 'jupyter-notebook';
 const cellScheme = 'vscode-notebook-cell';
@@ -54,18 +55,11 @@ export class CellHighlighter implements vscode.Disposable {
         continue;
       }
       const cell = cells.get(editor.document.uri.toString());
-      let chosen: Category | undefined;
-      if (cell) {
-        try {
-          chosen = pickHighlightCategory(getRecognizedCategories(readNotebookCellTags(cell.metadata), config), enabled);
-        } catch {
-          chosen = undefined; // malformed tags: leave unhighlighted
-        }
-      }
       const last = editor.document.lineAt(Math.max(0, editor.document.lineCount - 1));
-      const range = new vscode.Range(0, 0, last.lineNumber, last.range.end.character);
+      const plan = planCellDecoration(cell?.metadata, config, enabled, editor.document.lineCount, last.range.end.character);
+      const range = plan.range ? new vscode.Range(plan.range[0], plan.range[1], plan.range[2], plan.range[3]) : undefined;
       for (const category of categories) {
-        editor.setDecorations(this.types[category], category === chosen ? [range] : []);
+        editor.setDecorations(this.types[category], category === plan.category && range ? [range] : []);
       }
     }
   }

@@ -1,6 +1,6 @@
 # Empinken for VS Code
 
-Empinken adds category indicators to VS Code's native Jupyter notebook editor. It uses the notebook's existing cell metadata tags; it does not install a kernel or replace the notebook editor. VS Code has no cell-background API, so it tints each tagged cell's editor area using text decorations (not the full cell frame).
+Empinken adds category indicators to VS Code's native Jupyter notebook editor. It uses the notebook's existing cell metadata tags; it does not install a kernel or replace the notebook editor. VS Code has no cell-background API, so it tints each tagged cell's editor area using text decorations (not the full cell frame). Rendered Markdown cells have no editor in preview mode, so they get a coloured bar, a light tint and a text label (Activity, Solution, Learner or Tutor) from a notebook renderer instead.
 
 It is a VS Code companion to the [JupyterLab Empinken extension](https://github.com/innovationOUtside/jupyterlab_empinken_extension), which colours cell backgrounds from the same tags. Notebooks tagged in either editor work in the other.
 
@@ -12,6 +12,8 @@ Download or build `empinken-<version>.vsix`, then either:
 - Run `code --install-extension empinken-<version>.vsix`.
 
 The [Jupyter extension](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter) must also be installed.
+
+Requires VS Code 1.89 or later. Before 1.89, VS Code supplied cell tags in a different place and Empinken could not see them.
 
 ## Use
 
@@ -47,7 +49,7 @@ The cell buttons appear only where VS Code shows a status bar (`notebook.showCel
 
 ### Cell Highlights
 
-`empinken.highlight.*` controls the cell editor tint per category. Set tint colours with `empinken.activityBackground`, `empinken.solutionBackground`, `empinken.learnerBackground`, and `empinken.tutorBackground` in `workbench.colorCustomizations`. Cells with several categories use the first in the order Activity, Solution, Learner, Tutor.
+`empinken.highlight.*` controls the cell editor tint and Markdown preview cue per category. Set tint colours with `empinken.activityBackground`, `empinken.solutionBackground`, `empinken.learnerBackground`, and `empinken.tutorBackground` in `workbench.colorCustomizations`. Cells with several categories use the first in the order Activity, Solution, Learner, Tutor.
 
 ### Tag Names
 
@@ -68,3 +70,14 @@ To publish a GitHub release, follow [RELEASING.md](RELEASING.md). In short, upda
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
+
+## Markdown preview cue
+
+In the rendered preview of a Markdown cell, Empinken wraps tagged cells in a bar, tint and label that use the same colours as the editor tint (`empinken.*Icon` for the bar and label, `empinken.*Background` for the tint). The cue follows tag edits, undo and redo, and the `empinken.tagPrefix`, `empinken.tags.*` and `empinken.highlight.*` settings, without reloading the notebook. It never changes notebook content.
+
+Known limits:
+
+- It relies on VS Code behaviour that is not part of the documented extension API (the built-in Markdown renderer's `extendMarkdownIt` hook, and the cell metadata passed to it). If a VS Code update changes that, the cue disappears; the editor tint, status labels and sidebar are unaffected.
+- A blank Markdown cell, or a cell whose input is collapsed, shows no cue.
+- When a window opens with a notebook already restored, the cue appears about a quarter of a second after the notebook, because it waits for the extension to start.
+- Labels are in English.
