@@ -1,0 +1,1 @@
+{"name":"empinken-driver","publisher":"research","version":"0.0.1","engines":{"vscode":"^1.85.0"},"main":"./ext.js","activationEvents":["onStartupFinished"]}

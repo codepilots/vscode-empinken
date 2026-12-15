@@ -52,3 +52,7 @@ To publish a GitHub release, follow [RELEASING.md](RELEASING.md). In short, upda
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
+
+## Research notes
+
+A branch-local study of how to show a cell's category at a glance in the Markdown preview (a notebook-renderer cue) is written up in [`docs/visual-cues-research.md`](docs/visual-cues-research.md). Known fragile points are in [`docs/fragile-points.md`](docs/fragile-points.md); the technique for other extension authors is in [`docs/simulating-a-cell-background-api.md`](docs/simulating-a-cell-background-api.md). This is research, not released behaviour.
