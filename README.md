@@ -17,7 +17,7 @@ Requires VS Code 1.89 or later. Before 1.89, VS Code supplied cell tags in a dif
 
 ## Use
 
-Open an `.ipynb` file with the `jupyter-notebook` editor. Use **Activity**, **Solution**, **Learner**, or **Tutor** in the notebook toolbar or Command Palette to tag the selected cells. Run **Empinken: Clear Empinken Tags** to remove Empinken tags. Commands are undoable and do not save the notebook automatically.
+Open an `.ipynb` file with the `jupyter-notebook` editor. Use the **Activity**, **Solution**, **Learner**, or **Tutor** buttons on the right side of a cell's status bar to tag that cell. To tag selected cells together, use the Command Palette or enable the notebook toolbar or editor title bar buttons in Settings. Run **Empinken: Clear Empinken Tags** to remove Empinken tags. Commands are undoable and do not save the notebook automatically.
 
 The cell status bar and the **Empinken: Tagged Cells** Explorer view show tagged categories. The main status bar reports the focused cell's category. Cells carrying more than one recognized category display every category and are not changed unless a tag command is invoked.
 
@@ -31,15 +31,31 @@ Learner also recognizes `style-student`; Tutor also recognizes `style-commentate
 
 ## Settings
 
-- `empinken.highlight.activity`, `.solution`, `.learner`, and `.tutor` toggle the cell tint (and the Markdown preview cue) per category. Tint colours are `empinken.activityBackground`, `empinken.solutionBackground`, `empinken.learnerBackground` and `empinken.tutorBackground` in `workbench.colorCustomizations`. Cells with several categories use the first in the order Activity, Solution, Learner, Tutor.
+In VS Code Settings, look under **Extensions → Empinken**. Existing setting keys and your saved preferences are unchanged.
 
-- `empinken.tagPrefix` is prepended to each configured tag-name suffix. The default prefix and suffixes produce `style-activity`, `style-solution`, `style-learner`, and `style-tutor`.
-- `empinken.tags.activity`, `.solution`, `.learner`, and `.tutor` set those suffixes.
-- `empinken.showToolbar.*` controls each corresponding notebook-toolbar command.
-- `empinken.inlineIndicators.*` controls each corresponding cell status-bar indicator. The sidebar and main status bar remain available.
-- Customize sidebar and main status-bar colours with `empinken.activityIcon`, `empinken.solutionIcon`, `empinken.learnerIcon`, and `empinken.tutorIcon` in VS Code `workbench.colorCustomizations`.
+### Tag Buttons
 
-Changing display settings does not edit notebooks. To use non-default tags in JupyterLab, configure matching cell tags and CSS there; the existing Empinken Lab stylesheet targets the default tags.
+| Location | Setting | Default |
+| --- | --- | --- |
+| Right side of each cell's status bar | `empinken.showToolbar.cellStatusBar` | On |
+| Toolbar at the top of the notebook | `empinken.showToolbar.notebook` | Off |
+| Editor title bar next to the tabs | `empinken.showToolbar.editorTitle` | Off |
+
+The cell buttons appear only where VS Code shows a status bar (`notebook.showCellStatusBar`). Use `empinken.showToolbar.activity`, `.solution`, `.learner`, and `.tutor` to choose which buttons appear in the enabled locations. The Command Palette is unaffected.
+
+### Cell Labels
+
+`empinken.inlineIndicators.*` controls the category labels on the left side of each cell's status bar, separately from the buttons. The sidebar and main status bar are unaffected. Customize their colours with `empinken.activityIcon`, `empinken.solutionIcon`, `empinken.learnerIcon`, and `empinken.tutorIcon` in VS Code's `workbench.colorCustomizations`.
+
+### Cell Highlights
+
+`empinken.highlight.*` controls the cell tint and Markdown preview cue per category. Set tint colours with `empinken.activityBackground`, `empinken.solutionBackground`, `empinken.learnerBackground`, and `empinken.tutorBackground` in `workbench.colorCustomizations`. Cells with several categories use the first in the order Activity, Solution, Learner, Tutor.
+
+### Tag Names
+
+`empinken.tagPrefix` is prepended to the suffix set by `empinken.tags.activity`, `.solution`, `.learner`, or `.tutor`. The defaults produce `style-activity`, `style-solution`, `style-learner`, and `style-tutor`.
+
+Changing settings does not edit notebooks. To use non-default tags in JupyterLab, configure matching cell tags and CSS there; the existing Empinken Lab stylesheet targets the default tags.
 
 ## Development
 
