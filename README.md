@@ -1,6 +1,6 @@
 # Empinken for VS Code
 
-Empinken adds category indicators to VS Code's native Jupyter notebook editor. It uses the notebook's existing cell metadata tags; it does not install a kernel, replace the notebook editor, or colour cell backgrounds.
+Empinken adds category indicators to VS Code's native Jupyter notebook editor. It uses the notebook's existing cell metadata tags; it does not install a kernel or replace the notebook editor. VS Code has no cell-background API, so it tints each tagged cell's editor area using text decorations (not the full cell frame).
 
 It is a VS Code companion to the [JupyterLab Empinken extension](https://github.com/innovationOUtside/jupyterlab_empinken_extension), which colours cell backgrounds from the same tags. Notebooks tagged in either editor work in the other.
 
@@ -28,6 +28,8 @@ Each category has a distinct icon: a lightbulb for Activity, a checkmark for Sol
 Learner also recognizes `style-student`; Tutor also recognizes `style-commentate`. Choosing either category on a legacy-tagged cell replaces its legacy tag with the canonical tag. Merely opening a notebook never changes its metadata.
 
 ## Settings
+
+- `empinken.highlight.activity`, `.solution`, `.learner`, and `.tutor` toggle the cell tint per category. Tint colours are `empinken.activityBackground`, `empinken.solutionBackground`, `empinken.learnerBackground` and `empinken.tutorBackground` in `workbench.colorCustomizations`. Cells with several categories use the first in the order Activity, Solution, Learner, Tutor.
 
 - `empinken.tagPrefix` is prepended to each configured tag-name suffix. The default prefix and suffixes produce `style-activity`, `style-solution`, `style-learner`, and `style-tutor`.
 - `empinken.tags.activity`, `.solution`, `.learner`, and `.tutor` set those suffixes.

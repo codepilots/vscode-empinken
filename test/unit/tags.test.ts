@@ -1,8 +1,11 @@
 import * as assert from 'assert';
 import {
+  Category,
   MalformedTagsError,
   TagConfiguration,
+  categories,
   changeCategoryTags,
+  pickHighlightCategory,
   getRecognizedCategories,
   readNotebookCellTags,
   readTags,
@@ -105,5 +108,19 @@ suite('Empinken tag mapping', () => {
     const decoded = JSON.parse(encoded) as typeof notebook;
     assert.deepStrictEqual(decoded, notebook);
     assert.ok(decoded.cells[0].metadata.tags.includes('style-activity'));
+  });
+});
+
+suite('pickHighlightCategory', () => {
+  const all = new Set<Category>(categories);
+  test('returns first recognized enabled category in canonical order', () => {
+    assert.strictEqual(pickHighlightCategory(['tutor', 'solution'], all), 'solution');
+  });
+  test('skips disabled categories', () => {
+    assert.strictEqual(pickHighlightCategory(['solution', 'tutor'], new Set<Category>(['tutor'])), 'tutor');
+  });
+  test('returns undefined when nothing matches', () => {
+    assert.strictEqual(pickHighlightCategory([], all), undefined);
+    assert.strictEqual(pickHighlightCategory(['activity'], new Set()), undefined);
   });
 });
