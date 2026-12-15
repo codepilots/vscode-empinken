@@ -2,7 +2,7 @@
   "name": "empinken",
   "displayName": "Empinken",
   "description": "Category labels and indicators for tagged Jupyter notebook cells.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "empinken",
   "license": "MIT",
   "repository": {
