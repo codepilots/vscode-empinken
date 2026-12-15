@@ -14,7 +14,7 @@
   },
   "homepage": "https://github.com/codepilots/vscode-empinken#readme",
   "engines": {
-    "vscode": "^1.85.0"
+    "vscode": "^1.89.0"
   },
   "categories": [
     "Notebooks"
@@ -251,6 +251,17 @@
           "dark": "#FFB6C12E",
           "highContrast": "#FFB6C140"
         }
+      }
+    ],
+    "notebookRenderer": [
+      {
+        "id": "empinken.markdown-cue",
+        "displayName": "Empinken Markdown cue",
+        "entrypoint": {
+          "extends": "vscode.markdown-it-renderer",
+          "path": "./renderer/cue.js"
+        },
+        "requiresMessaging": "optional"
       }
     ]
   },
