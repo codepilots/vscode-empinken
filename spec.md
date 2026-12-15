@@ -29,7 +29,7 @@ Opening a notebook must not modify it. Legacy tags are recognised without being 
 
 ## User interface
 
-- Add four notebook-toolbar commands: **Activity**, **Solution**, **Learner** and **Tutor**. Also expose them in the Command Palette.
+- Provide four tag buttons: **Activity**, **Solution**, **Learner** and **Tutor**. Show them in the cell status bar by default; allow them in the notebook toolbar and editor title bar as opt-in placements. Also expose the commands in the Command Palette.
 - Show the category as a label and distinct icon in the cell status bar where VS Code displays it: lightbulb for Activity, checkmark for Solution, mortarboard for Learner, and person for Tutor.
 - Show the focused cell’s category in the main VS Code status bar.
 - Provide an **Empinken: Tagged Cells** sidebar grouping tagged cells by category under expandable headings with cell counts. Omit empty groups and preserve notebook order within each group. Cells with multiple categories appear in every matching group; malformed tags remain visible as warning entries. Each entry has a category label and coloured category icon; selecting it reveals the cell.
@@ -40,7 +40,7 @@ Sidebar icon colours use the existing palette’s darker shades on light themes 
 
 ## Editing behaviour
 
-- Commands operate independently on every selected cell.
+- Toolbar and Command Palette commands operate independently on every selected cell. A cell status-bar button operates only on its own cell.
 - If the chosen current tag exists, remove it. Otherwise remove the other recognised Empinken tags and add the chosen tag.
 - Selecting **Learner** on a cell with `style-student` replaces it with `style-learner`; Tutor behaves likewise for `style-commentate`.
 - Offer a **Clear Empinken Tags** command.
@@ -55,7 +55,7 @@ If a cell already has conflicting Empinken tags, show all recognised categories 
 Provide settings for:
 
 - Tag prefix, defaulting to `style-`, and the four tag names.
-- Visibility of each toolbar button and inline indicator.
+- Visibility of each tag button location, category button, cell label and highlight, grouped by purpose in the Settings editor.
 - Sidebar indicator colours through VS Code theme colour customisation.
 
 Changing display settings must not change notebook metadata. Non-default tags require matching JupyterLab configuration and CSS; the existing Lab stylesheet targets the default tags.

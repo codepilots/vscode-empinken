@@ -45,27 +45,28 @@ function selectedCellIndexes(editor: vscode.NotebookEditor): number[] {
   return [...indexes].sort((a, b) => a - b);
 }
 
+function isCategory(value: unknown): value is Category {
+  return categories.some(category => category === value);
+}
+
 function showMalformedTagsError(cellIndex: number): void {
   void vscode.window.showErrorMessage(
     `Empinken could not update cell ${cellIndex + 1}: metadata "tags" must be an array of strings. No cells were changed.`
   );
 }
 
-async function updateSelectedCells(category: Category | undefined): Promise<void> {
-  const editor = vscode.window.activeNotebookEditor;
-  if (!isNotebookEditor(editor)) {
-    void vscode.window.showInformationMessage('Open a Jupyter notebook to use Empinken tag commands.');
-    return;
-  }
-
+async function updateNotebookCells(
+  notebook: vscode.NotebookDocument,
+  indexes: number[],
+  category: Category | undefined
+): Promise<void> {
   const config = getTagConfiguration();
-  const indexes = selectedCellIndexes(editor);
   const edit = new vscode.WorkspaceEdit();
   const notebookEdits: vscode.NotebookEdit[] = [];
 
   try {
     for (const index of indexes) {
-      const cell = editor.notebook.cellAt(index);
+      const cell = notebook.cellAt(index);
       const tags = readNotebookCellTags(cell.metadata);
       const updatedTags = changeCategoryTags(tags, category, config);
       if (updatedTags.length === tags.length && updatedTags.every((tag, i) => tag === tags[i])) {
@@ -79,7 +80,7 @@ async function updateSelectedCells(category: Category | undefined): Promise<void
     if (error instanceof MalformedTagsError) {
       const malformedIndex = indexes.find(index => {
         try {
-          readNotebookCellTags(editor.notebook.cellAt(index).metadata);
+          readNotebookCellTags(notebook.cellAt(index).metadata);
           return false;
         } catch (readError) {
           return readError instanceof MalformedTagsError;
@@ -97,7 +98,7 @@ async function updateSelectedCells(category: Category | undefined): Promise<void
   }
 
   try {
-    edit.set(editor.notebook.uri, notebookEdits);
+    edit.set(notebook.uri, notebookEdits);
     const applied = await vscode.workspace.applyEdit(edit);
     if (!applied) {
       void vscode.window.showErrorMessage('Empinken could not apply the notebook edit. No changes were saved.');
@@ -105,6 +106,35 @@ async function updateSelectedCells(category: Category | undefined): Promise<void
   } catch (error) {
     void vscode.window.showErrorMessage(`Empinken could not apply the notebook edit: ${String(error)}`);
   }
+}
+
+async function updateSelectedCells(category: Category | undefined): Promise<void> {
+  const editor = vscode.window.activeNotebookEditor;
+  if (!isNotebookEditor(editor)) {
+    void vscode.window.showInformationMessage('Open a Jupyter notebook to use Empinken tag commands.');
+    return;
+  }
+  await updateNotebookCells(editor.notebook, selectedCellIndexes(editor), category);
+}
+
+async function updateCellByUri(notebookUri: string, cellUri: string, categoryValue: unknown): Promise<void> {
+  if (!isCategory(categoryValue)) {
+    throw new Error('Empinken received an invalid category for a cell status bar action.');
+  }
+  const notebook = vscode.workspace.notebookDocuments.find(document =>
+    document.uri.toString() === notebookUri && document.notebookType === notebookType
+  );
+  if (!notebook) {
+    void vscode.window.showInformationMessage('Open the Jupyter notebook again to use this Empinken cell action.');
+    return;
+  }
+  const index = Array.from({ length: notebook.cellCount }, (_, cellIndex) => cellIndex)
+    .find(cellIndex => notebook.cellAt(cellIndex).document.uri.toString() === cellUri);
+  if (index === undefined) {
+    void vscode.window.showInformationMessage('This Empinken cell action is no longer available.');
+    return;
+  }
+  await updateNotebookCells(notebook, [index], categoryValue);
 }
 
 type TaggedTreeItem = TaggedCellGroup | TaggedCellItem;
@@ -224,7 +254,7 @@ export function createCellStatusBarProvider(): vscode.NotebookCellStatusBarItemP
       const allowed = visibleInlineCategories();
       const taggedCategories = getRecognizedCategories(readNotebookCellTags(cell.metadata), config)
         .filter(category => allowed.has(category));
-      return taggedCategories.map(category => {
+      const indicators = taggedCategories.map(category => {
         const item = new vscode.NotebookCellStatusBarItem(
           `$(${categoryIcons[category]}) ${categoryLabels[category]}`,
           vscode.NotebookCellStatusBarAlignment.Left
@@ -232,6 +262,27 @@ export function createCellStatusBarProvider(): vscode.NotebookCellStatusBarItemP
         item.tooltip = `${categoryLabels[category]} cell`;
         return item;
       });
+      if (!vscode.workspace.getConfiguration('empinken').get<boolean>('showToolbar.cellStatusBar', true)) {
+        return indicators;
+      }
+      const actions = categories
+        .filter(category => vscode.workspace.getConfiguration('empinken')
+          .get<boolean>(`showToolbar.${category}`, true))
+        .map(category => {
+          const item = new vscode.NotebookCellStatusBarItem(
+            `$(${categoryIcons[category]})`,
+            vscode.NotebookCellStatusBarAlignment.Right
+          );
+          item.tooltip = `Tag this cell as ${categoryLabels[category]}`;
+          item.priority = categories.length - categories.indexOf(category);
+          item.command = {
+            command: 'empinken.tagCell',
+            title: `Tag Cell as ${categoryLabels[category]}`,
+            arguments: [cell.notebook.uri.toString(), cell.document.uri.toString(), category]
+          };
+          return item;
+        });
+      return [...indicators, ...actions];
     }
   };
 }
@@ -304,6 +355,7 @@ export function activate(context: vscode.ExtensionContext): void {
     context.subscriptions.push(vscode.commands.registerCommand(command, () => updateSelectedCells(category)));
   }
   context.subscriptions.push(
+    vscode.commands.registerCommand('empinken.tagCell', updateCellByUri),
     vscode.commands.registerCommand('empinken.revealCell', revealCell),
     vscode.workspace.onDidChangeNotebookDocument(refreshIndicators),
     vscode.window.onDidChangeActiveNotebookEditor(refreshIndicators),

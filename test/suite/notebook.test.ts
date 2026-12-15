@@ -46,14 +46,53 @@ suite('Empinken notebook extension host', () => {
         '$(lightbulb) Activity',
         '$(check) Solution',
         '$(mortar-board) Learner',
-        '$(person) Tutor'
+        '$(person) Tutor',
+        '$(lightbulb)',
+        '$(check)',
+        '$(mortar-board)',
+        '$(person)'
       ]);
-      assert.ok(items.every(item => item.alignment === vscode.NotebookCellStatusBarAlignment.Left));
+      assert.deepStrictEqual(items.slice(0, 4).map(item => item.alignment), [
+        vscode.NotebookCellStatusBarAlignment.Left,
+        vscode.NotebookCellStatusBarAlignment.Left,
+        vscode.NotebookCellStatusBarAlignment.Left,
+        vscode.NotebookCellStatusBarAlignment.Left
+      ]);
+      assert.deepStrictEqual(items.slice(4).map(item => item.alignment), [
+        vscode.NotebookCellStatusBarAlignment.Right,
+        vscode.NotebookCellStatusBarAlignment.Right,
+        vscode.NotebookCellStatusBarAlignment.Right,
+        vscode.NotebookCellStatusBarAlignment.Right
+      ]);
+      assert.deepStrictEqual(items.slice(4).map(item =>
+        typeof item.command === 'object' ? item.command.arguments : undefined
+      ), [
+        [document.uri.toString(), document.cellAt(0).document.uri.toString(), 'activity'],
+        [document.uri.toString(), document.cellAt(0).document.uri.toString(), 'solution'],
+        [document.uri.toString(), document.cellAt(0).document.uri.toString(), 'learner'],
+        [document.uri.toString(), document.cellAt(0).document.uri.toString(), 'tutor']
+      ]);
       assert.strictEqual(JSON.stringify(document.cellAt(0).metadata), metadataBefore);
       assert.strictEqual(document.isDirty, dirtyBefore);
     } finally {
       cancellation.dispose();
     }
+  });
+
+  test('cell status bar action tags only its target cell', async () => {
+    const extension = vscode.extensions.getExtension('empinken.empinken');
+    assert.ok(extension);
+    await extension.activate();
+
+    const cells = [0, 1].map(() => new vscode.NotebookCellData(vscode.NotebookCellKind.Code, '', 'python'));
+    const document = await vscode.workspace.openNotebookDocument('jupyter-notebook', new vscode.NotebookData(cells));
+    const editor = await vscode.window.showNotebookDocument(document);
+    editor.selection = new vscode.NotebookRange(0, 1);
+    const cellUri = document.cellAt(1).document.uri.toString();
+    await vscode.commands.executeCommand('empinken.tagCell', document.uri.toString(), cellUri, 'activity');
+
+    assert.strictEqual(document.cellAt(0).metadata.metadata.tags, undefined);
+    assert.deepStrictEqual(document.cellAt(1).metadata.metadata.tags, ['style-activity']);
   });
 
   test('groups tagged cells by category, retaining conflicts, legacy tags and malformed warnings', async () => {
